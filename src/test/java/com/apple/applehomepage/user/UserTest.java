@@ -1,5 +1,6 @@
 package com.apple.applehomepage.user;
 
+import com.apple.applehomepage.user.domain.User;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
 import org.junit.jupiter.api.Test;
