@@ -1,4 +1,4 @@
-package com.apple.applehomepage.user;
+package com.apple.applehomepage.user.domain;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
