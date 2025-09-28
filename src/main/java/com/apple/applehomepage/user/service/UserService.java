@@ -1,9 +1,11 @@
 package com.apple.applehomepage.user.service;
 
+import com.apple.applehomepage.ErrorMessage;
 import com.apple.applehomepage.user.domain.User;
 import com.apple.applehomepage.user.repository.UserRepository;
 import com.apple.applehomepage.user.request.SignUpRequest;
 import com.apple.applehomepage.user.response.UserResponse;
+import jakarta.persistence.EntityExistsException;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,6 +20,9 @@ public class UserService {
 
     @Transactional
     public UserResponse signUp(SignUpRequest request) {
+        if(userRepository.existsByEmail(request.email())) {
+            throw new EntityExistsException(ErrorMessage.EntityExistsExceptionMessage);
+        }
         User user = User.builder()
                 .lastName(request.lastName())
                 .firstName(request.firstName())
